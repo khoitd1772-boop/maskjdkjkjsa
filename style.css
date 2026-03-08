@@ -1,0 +1,851 @@
+/* NỀN TRANG WEB */
+body {
+    background: linear-gradient(270deg, #a1e3ff, #d4f5ff, #a1e3ff);
+    background-size: 600% 600%;
+    animation: gradientMove 10s ease infinite;
+    font-family: Arial, sans-serif;
+    /* Thêm font cơ bản để dễ nhìn hơn */
+}
+
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* NỘI DUNG TRANG CHỦ Ở GIỮA */
+main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    min-height: 60vh;
+}
+
+/* BẢNG THÀNH VIÊN */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+/* Tiêu đề bảng */
+th {
+    background: #4fc3f7;
+    padding: 10px;
+    color: white;
+}
+
+/* Ô trong bảng */
+td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    transition: 0.3s;
+}
+
+/* Hover dòng */
+tr:hover {
+    background: #c6f2ff;
+}
+
+/* Hover từng ô */
+td:hover {
+    background: #00a2d3;
+    color: white;
+    font-weight: bold;
+    transform: scale(1.05);
+}
+
+/* BÓNG RỔ NẢY */
+.ball {
+    font-size: 50px;
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    animation: bounce 1s infinite;
+}
+
+@keyframes bounce {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-25px);
+    }
+}
+
+/* SAO LẤP LÁNH */
+.star {
+    color: gold;
+    font-size: 25px;
+    animation: shine 1.5s infinite alternate;
+}
+
+@keyframes shine {
+    from {
+        opacity: 0.3;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* MÀU TIÊU ĐỀ CÂU LẠC BỘ */
+.title-orange {
+    color: orange;
+    /* Màu cam cho CLB Bóng rổ */
+}
+
+.title-red {
+    color: red;
+    /* Màu đỏ cho CLB Mĩ thuật */
+}
+
+/* =========================================
+   HIỆU ỨNG CHO TRANG WEB SINH ĐỘNG HƠN 
+========================================= */
+
+/* 1. HIỆU ỨNG XUẤT HIỆN TRANG (Slide mượt mà từ dưới lên) */
+.box {
+    background: rgba(255, 255, 255, 0.85);
+    /* Nền trắng hơi trong suốt */
+    padding: 30px;
+    border-radius: 15px;
+    /* Bo góc mềm mại */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    /* Đổ bóng tạo chiều sâu */
+    animation: fadeSlideUp 0.8s ease-out;
+    /* Gọi hiệu ứng */
+    max-width: 800px;
+    /* Giới hạn độ rộng để dễ nhìn hơn */
+    margin: 0 auto;
+    /* Căn giữa màn hình */
+}
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+        /* Bắt đầu từ dưới thấp */
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        /* Trượt về vị trí ban đầu */
+    }
+}
+
+/* 2. LÀM ĐẸP MENU ĐIỀU HƯỚNG (Nút bấm 3D) */
+nav {
+    margin: 20px 0;
+    text-align: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    background-color: #00a2d3;
+    padding: 10px 25px;
+    margin: 5px 10px;
+    border-radius: 30px;
+    /* Nút bo tròn như viên thuốc */
+    font-weight: bold;
+    transition: all 0.3s ease;
+    display: inline-block;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+}
+
+nav a:hover {
+    background-color: #ff6b6b;
+    /* Đổi sang màu đỏ san hô khi di chuột */
+    transform: translateY(-5px) scale(1.05);
+    /* Nảy nhẹ lên và to ra */
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.25);
+    /* Bóng đổ dài hơn */
+}
+
+/* 3. HIỆU ỨNG HÌNH ẢNH (Phóng to khi xem) */
+img {
+    border-radius: 15px;
+    transition: transform 0.4s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    margin: 15px 0;
+}
+
+img:hover {
+    transform: scale(1.08) rotate(1deg);
+    /* Phóng to và nghiêng cực nhẹ */
+    cursor: pointer;
+}
+
+/* =========================================
+   HIỆU ỨNG PHÁO GIẤY & NHẠC NỀN
+========================================= */
+
+/* Trình phát nhạc góc phải màn hình */
+.music-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 5px 15px;
+    border-radius: 50px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Các mảnh pháo giấy */
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 9999;
+    pointer-events: none;
+    /* Không cản trở việc click chuột */
+    animation: fall linear forwards;
+}
+
+/* Chuyển động rơi và xoay của pháo giấy */
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* =========================================
+   LƯỚI ẢNH HOẠT ĐỘNG (GALLERY)
+========================================= */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    /* Tự động xuống dòng nếu màn hình nhỏ */
+    gap: 15px;
+    /* Khoảng cách giữa các ảnh */
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.gallery img {
+    width: 220px;
+    /* Chiều rộng ảnh */
+    height: 160px;
+    /* Chiều cao ảnh */
+    object-fit: cover;
+    /* Giữ tỷ lệ ảnh, cắt phần thừa để ảnh không bị méo */
+    border-radius: 12px;
+    margin: 0;
+    /* Bỏ margin mặc định */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery img:hover {
+    transform: translateY(-8px) scale(1.05);
+    /* Nảy lên và phóng to khi di chuột */
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+    /* Đổ bóng đậm hơn */
+    cursor: pointer;
+}
+
+/* =========================================
+   HIỆU ỨNG VỊT CHIBI BÒ XUNG QUANH
+========================================= */
+
+/* Khung chứa vịt - Xử lý việc di chuyển từ trái sang phải và quay đầu */
+.duck-container {
+    position: fixed;
+    bottom: 15px;
+    /* Khoảng cách so với đáy màn hình */
+    left: -100px;
+    /* Giấu vịt ở ngoài rìa trái màn hình trước khi bắt đầu */
+    z-index: 9999;
+    /* Đảm bảo vịt luôn nổi lên trên cùng */
+    pointer-events: none;
+    /* Để khi vịt bò ngang qua nút bấm, bạn vẫn click được nút */
+    animation: duckWalk 20s linear infinite;
+    /* Đi dạo 20 giây một vòng, lặp lại liên tục */
+}
+
+/* Bản thân bé vịt - Xử lý hiệu ứng nảy lạch bạch và lắc lư */
+.chibi-duck {
+    width: 70px;
+    /* Kích thước của vịt */
+    animation: duckWaddle 0.4s alternate infinite;
+    /* Lắc lư liên tục */
+}
+
+/* Chuyển động đi ngang màn hình và lật mặt (quay đầu) */
+@keyframes duckWalk {
+    0% {
+        left: -100px;
+        transform: scaleX(1);
+    }
+
+    /* Xuất phát bên trái, mặt hướng sang phải */
+    48% {
+        left: 105vw;
+        transform: scaleX(1);
+    }
+
+    /* Đi khuất ra khỏi màn hình bên phải */
+    50% {
+        left: 105vw;
+        transform: scaleX(-1);
+    }
+
+    /* Lật ngược ảnh để quay đầu lại */
+    98% {
+        left: -100px;
+        transform: scaleX(-1);
+    }
+
+    /* Đi khuất ra khỏi màn hình bên trái */
+    100% {
+        left: -100px;
+        transform: scaleX(1);
+    }
+
+    /* Quay đầu về hướng ban đầu để lặp lại */
+}
+
+/* Chuyển động lạch bạch (nhún nhảy và nghiêng ngả) */
+@keyframes duckWaddle {
+    0% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    100% {
+        transform: translateY(-15px) rotate(10deg);
+    }
+}
+
+/* CĂN GIỮA PHẦN ĐẦU TRANG (HEADER, SAO, BÓNG RỔ) */
+header,
+.stars,
+.basketball {
+    text-align: center;
+    margin-top: 10px;
+    /* Thêm một chút khoảng cách phía trên cho thoáng */
+}
+
+/* =========================================
+   CĂN GIỮA TIÊU ĐỀ VÀ SLOGAN CHO CẢ 3 TRANG
+========================================= */
+header {
+    text-align: center;
+    /* Căn giữa toàn bộ chữ bên trong */
+    width: 100%;
+    margin-top: 20px;
+    /* Tạo khoảng cách phía trên cho thoáng */
+    margin-bottom: 20px;
+    /* Tạo khoảng cách với phần menu bên dưới */
+}
+
+/* Tùy chỉnh thêm một chút cho câu slogan đẹp hơn */
+header .slogan {
+    font-size: 1.1em;
+    font-style: italic;
+    /* In nghiêng nhẹ */
+    margin-top: 5px;
+}
+
+/* =========================================
+   GÓI NÂNG CẤP GIAO DIỆN SIÊU SINH ĐỘNG
+========================================= */
+
+/* 1. Đổi font chữ và tạo nền màu Gradient chuyển động liên tục */
+body {
+    font-family: 'Baloo 2', cursive, sans-serif;
+    /* Font bo tròn cực xinh */
+    background: linear-gradient(-45deg, #a1e3ff, #ffcce6, #d4f5ff, #fff0a8);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: #333;
+}
+
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* 2. Tiêu đề nổi bật với bóng đổ chữ (Text-shadow) */
+header h1 {
+    color: #0056b3;
+    text-shadow: 2px 2px 0px #ffffff, 4px 4px 5px rgba(0, 0, 0, 0.15);
+    font-weight: 800;
+    letter-spacing: 1px;
+    animation: popIn 1s ease-out;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 3. Hiệu ứng Kính mờ (Glassmorphism) cho hộp nội dung */
+.box {
+    background: rgba(255, 255, 255, 0.6) !important;
+    /* Trắng trong suốt */
+    backdrop-filter: blur(12px);
+    /* Làm mờ cảnh nền phía sau */
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    /* Viền sáng */
+    border-radius: 25px !important;
+    /* Bo góc mềm mại hơn */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+    /* Đổ bóng sâu */
+    transition: transform 0.3s ease;
+}
+
+.box:hover {
+    transform: translateY(-5px);
+    /* Khung hơi nảy lên khi đưa chuột vào */
+}
+
+/* 4. Nút Menu 3D Gradient */
+nav a {
+    background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%) !important;
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(0, 114, 255, 0.3);
+    border: 2px solid white;
+}
+
+nav a:hover {
+    background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%) !important;
+    transform: translateY(-5px) scale(1.1) !important;
+    box-shadow: 0 8px 25px rgba(255, 117, 140, 0.5) !important;
+}
+
+/* 5. Làm mềm mại bảng thành viên */
+table {
+    border-radius: 12px;
+    overflow: hidden;
+    /* Cắt các góc nhọn của bảng */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+tr:nth-child(even) td {
+    background-color: rgba(255, 255, 255, 0.5);
+    /* Tạo hiệu ứng dòng đậm dòng nhạt (Zebra) */
+}
+
+th {
+    background: linear-gradient(135deg, #4fc3f7, #00a2d3) !important;
+    font-size: 1.1em;
+}
+
+/* =========================================
+   GÓI NÂNG CẤP GIAO DIỆN SIÊU SINH ĐỘNG
+   (Áp dụng cho cả Trang chủ và Trang con)
+   ========================================= */
+
+/* 1. ĐỔI PHÔNG CHỮ & NỀN MÀU GRADIENT CHUYỂN ĐỘNG
+   ========================================= */
+body {
+    /* Sử dụng phông chữ bo tròn hiện đại (Cần thêm link Google Fonts trong HTML để có kết quả tốt nhất) */
+    font-family: 'Baloo 2', cursive, sans-serif;
+
+    /* Nền màu chuyển động liên tục */
+    background: linear-gradient(-45deg, #a1e3ff, #ffcce6, #fff0a8, #d4f5ff);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+
+    color: #333;
+    /* Màu chữ dịu mắt hơn */
+    margin: 0;
+    padding-bottom: 50px;
+}
+
+/* Hiệu ứng chuyển màu nền chậm */
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Thêm một hoa văn nền tinh tế (ví dụ: chấm) */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    background-size: 20px 20px;
+    z-index: -1;
+    opacity: 0.5;
+}
+
+/* 2. CĂN GIỮA & TRANG TRÍ ĐẦU TRANG (HEADER)
+   ========================================= */
+header {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+header h1 {
+    font-weight: 800;
+    color: #0056b3;
+
+    /* Bóng đổ chữ 3D nổi bật */
+    text-shadow: 2px 2px 0px #ffffff, 4px 4px 5px rgba(0, 0, 0, 0.15);
+
+    letter-spacing: 1px;
+    animation: popIn 1s ease-out;
+    /* Hiệu ứng xuất hiện */
+}
+
+header .slogan {
+    font-size: 1.2em;
+    font-style: italic;
+    color: #555;
+    margin-top: 5px;
+}
+
+/* Căn giữa và tạo hoạt ảnh cho các ngôi sao */
+.stars {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: -10px;
+    animation: shineStars 2s infinite;
+    /* Hiệu ứng lấp lánh nhẹ */
+}
+
+@keyframes shineStars {
+
+    0%,
+    100% {
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+/* Quả bóng rổ đầu trang nảy lạch bạch */
+.basketball {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 15px;
+    animation: bounceBasketball 1s infinite alternate;
+    /* Hiệu ứng nảy */
+}
+
+@keyframes bounceBasketball {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-10px);
+    }
+}
+
+/* Hiệu ứng xuất hiện tiêu đề nổi lên */
+@keyframes popIn {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 3. NÚT ĐIỀU HƯỚNG 3D VÀ THANH MENU
+   ========================================= */
+nav {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+nav a {
+    display: inline-block;
+    padding: 12px 25px;
+    margin: 5px 15px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 50px;
+    /* Nút bo tròn */
+    transition: all 0.3s ease;
+    /* Hiệu ứng mượt mà */
+
+    /* Màu nền chuyển màu cho nút bóng bẩy */
+    background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%) !important;
+    color: white !important;
+
+    border: 2px solid white;
+    /* Viền trắng mảnh */
+    box-shadow: 0 4px 15px rgba(0, 114, 255, 0.3);
+    /* Bóng đổ nút sâu */
+}
+
+/* Hiệu ứng khi di chuột vào nút - Nảy lên và đổi màu */
+nav a:hover {
+    background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%) !important;
+    /* Đổi sang màu hồng hồng */
+    transform: translateY(-5px) scale(1.1);
+    /* Phóng to nhẹ và nảy lên */
+    box-shadow: 0 8px 25px rgba(255, 117, 140, 0.5);
+    /* Tăng bóng đổ lên */
+}
+
+/* 4. HỘP NỘI DUNG CHÍNH (HIỆU ỨNG KÍNH MỜ - GLASSMORPHISM)
+   ========================================= */
+.box {
+    /* Nền trắng mờ nhìn xuyên thấu nhẹ */
+    background: rgba(255, 255, 255, 0.6) !important;
+
+    /* Hiệu ứng làm mờ cảnh nền phía sau */
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    /* Viền trắng sáng tạo cảm giác cạnh kính */
+    border: 2px solid rgba(255, 255, 255, 0.8) !important;
+
+    padding: 40px !important;
+    border-radius: 25px !important;
+    /* Góc bo tròn mềm mại */
+
+    /* Bóng đổ sâu tạo chiều sâu 3D */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1) !important;
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    /* Hiệu ứng trượt lên và rõ dần khi tải trang */
+    animation: fadeSlideUp 1s ease-out;
+}
+
+/* Hiệu ứng xuất hiện */
+@keyframes fadeSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hiệu ứng khi di chuột vào hộp nội dung */
+.box:hover {
+    transform: translateY(-5px);
+    /* Nảy lên nhẹ */
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* 5. LÀM ĐẸP BẢNG THÀNH VIÊN
+   ========================================= */
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    /* Cắt góc bảng */
+    margin-top: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+th {
+    /* Màu nền tiêu đề chuyển màu tươi mới */
+    background: linear-gradient(135deg, #4fc3f7, #00a2d3) !important;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: white;
+}
+
+/* Tạo hiệu ứng sọc */
+tr:nth-child(even) td {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Hiệu ứng khi di chuột qua hàng của bảng */
+tr:hover td {
+    background-color: rgba(0, 162, 211, 0.05);
+}
+
+/* Tùy chỉnh thêm hoạt ảnh cho Koala nếu cần */
+.koala-icon {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    animation: swayKoala 3s infinite alternate;
+    /* Hoạt ảnh Koala lắc lư */
+}
+
+@keyframes swayKoala {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(5deg);
+    }
+}
+
+/* 1. Khung bọc ngoài bảng (để làm mốc tọa độ cho chibi chạy) */
+.table-wrapper {
+    position: relative;
+    margin-top: 20px;
+    padding-top: 10px;
+    /* Tạo khoảng trống phía trên cho chibi đi ngang qua không bị che */
+}
+
+/* 2. Định dạng bé chibi bóng rổ */
+.chibi-bball {
+    position: absolute;
+    width: 65px;
+    /* Kích thước của bé chibi */
+    z-index: 50;
+    /* Cho chibi nổi lên trên cùng */
+    pointer-events: none;
+    /* Tránh việc lỡ tay click trúng chibi */
+
+    /* Chạy 2 hiệu ứng cùng lúc: Đi vòng quanh (12 giây) và Nhún nhảy (0.3 giây) */
+    animation: runAround 12s linear infinite, bounceChibi 0.3s alternate infinite;
+}
+
+/* 3. Lịch trình chạy vòng quanh 4 cạnh của bảng */
+@keyframes runAround {
+
+    /* Xuất phát: Góc trên bên trái, nhìn sang phải */
+    0% {
+        top: -45px;
+        left: -30px;
+        transform: scaleX(1);
+    }
+
+    /* Chạy ngang qua cạnh trên, đến góc trên bên phải */
+    25% {
+        top: -45px;
+        left: calc(100% - 30px);
+        transform: scaleX(1);
+    }
+
+    /* Lật mặt quay đầu xuống dưới */
+    26% {
+        top: -45px;
+        left: calc(100% - 30px);
+        transform: scaleX(-1);
+    }
+
+    /* Chạy dọc xuống cạnh phải, đến góc dưới bên phải */
+    50% {
+        top: 100%;
+        left: calc(100% - 30px);
+        transform: scaleX(-1);
+    }
+
+    /* Giữ nguyên mặt hướng trái để chuẩn bị chạy ngang */
+    51% {
+        top: 100%;
+        left: calc(100% - 30px);
+        transform: scaleX(-1);
+    }
+
+    /* Chạy ngang qua cạnh dưới, về góc dưới bên trái */
+    75% {
+        top: 100%;
+        left: -30px;
+        transform: scaleX(-1);
+    }
+
+    /* Lật mặt quay đầu lại sang phải */
+    76% {
+        top: 100%;
+        left: -30px;
+        transform: scaleX(1);
+    }
+
+    /* Chạy dọc lên cạnh trái, về đích góc trên bên trái */
+    100% {
+        top: -45px;
+        left: -30px;
+        transform: scaleX(1);
+    }
+}
+
+/* 4. Hiệu ứng nhún nhảy nhồi bóng rổ */
+@keyframes bounceChibi {
+    0% {
+        margin-top: 0;
+    }
+
+    100% {
+        margin-top: -15px;
+    }
+
+    /* Nảy lên 15px */
+}
+
+/* =========================================
+   HIỆU ỨNG CHIBI HỌA SĨ (TRANG MĨ THUẬT)
+========================================= */
+.chibi-art {
+    position: absolute;
+    width: 65px;
+    /* Kích thước của bé họa sĩ */
+    z-index: 50;
+    /* Cho nổi lên trên bảng */
+    pointer-events: none;
+    /* Tránh click nhầm */
+
+    /* Dùng chung đường chạy với bóng rổ, nhưng nhún nhảy nhẹ nhàng hơn chút */
+    animation: runAround 12s linear infinite, bounceChibi 0.4s alternate infinite;
+}

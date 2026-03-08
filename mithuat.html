@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CLB Mĩ Thuật</title>
+
+    <style>
+        /* ================= CÀI ĐẶT CHUNG ================= */
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', 'Fredoka One', cursive, sans-serif;
+            margin: 0;
+            padding: 40px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #333;
+
+            /* NỀN GRADIENT ĐỔI MÀU */
+            background: linear-gradient(-45deg, #ffc3a0, #ffafbd, #a1c4fd, #c2e9fb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            position: relative;
+            overflow-x: hidden;
+            /* Tránh thanh cuộn ngang khi chibi chạy */
+        }
+
+        @keyframes gradientBG {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* ================= CANVAS PHÁO HOA ================= */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ================= BÉ CHIBI CHẠY ================= */
+        #chibi-runner {
+            position: fixed;
+            width: 80px;
+            /* Điều chỉnh độ to nhỏ của bé chibi ở đây */
+            z-index: 9999;
+            /* Luôn nổi lên trên cùng */
+            pointer-events: none;
+            /* Không cản trở khi click chuột */
+            animation: bounce 0.3s infinite alternate;
+            /* Hiệu ứng nhấp nhô như đang chạy */
+        }
+
+        @keyframes bounce {
+            from {
+                margin-top: 0px;
+            }
+
+            to {
+                margin-top: -15px;
+            }
+        }
+
+        /* ================= PHẦN HEADER (Tiêu đề) ================= */
+        header {
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .title-red {
+            color: #e53935;
+            font-size: 32px;
+            margin: 0 0 10px 0;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8);
+        }
+
+        .slogan {
+            color: #555;
+            font-size: 16px;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .home-btn {
+            display: inline-block;
+            background-color: #00bfff;
+            color: white;
+            text-decoration: none;
+            padding: 8px 25px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 15px;
+            box-shadow: 0 4px 6px rgba(0, 191, 255, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .home-btn:hover {
+            transform: scale(1.05);
+            background-color: #009acd;
+        }
+
+        /* ================= KHUNG NỘI DUNG TRẮNG ================= */
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            padding: 40px 50px;
+            width: 85%;
+            max-width: 800px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .intro-text {
+            font-size: 16px;
+            margin-bottom: 30px;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        /* ================= HÌNH ẢNH HOẠT ĐỘNG ================= */
+        .main-banner {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin: 30px 0 15px 0;
+            color: #333;
+        }
+
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .gallery img {
+            width: 180px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ================= BẢNG DANH SÁCH ================= */
+        .table-wrapper {
+            position: relative;
+            margin-top: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid #eee;
+            padding: 12px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        th {
+            background-color: #4fc3f7;
+            color: white;
+            font-size: 15px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9fcff;
+        }
+
+        /* Icon họa sĩ chibi ĐỨNG YÊN dưới bảng */
+        .chibi-painter-static {
+            width: 50px;
+            position: absolute;
+            bottom: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="fireworks-canvas"></canvas>
+
+    <img id="chibi-runner" src="hoasi.jpg" alt="Chibi họa sĩ chạy">
+
+    <header>
+        <h1 class="title-red">🎨 CLB MĨ THUẬT</h1>
+        <p class="slogan">Sáng tạo - Nghệ thuật - Đam mê</p>
+        <a href="index.html" class="home-btn">Trang chủ</a>
+    </header>
+    <section class="gioithieu-mythuat">
+
+        <div style="text-align: center; max-width: 900px; margin: 0 auto;">
+            <p style="font-size: 22px; line-height: 1.6; margin-bottom: 15px; color: #333;">
+                Câu lạc bộ Mỹ Thuật dành cho những bạn yêu thích hội họa và sáng tạo nghệ thuật. Các thành viên sẽ được
+                học cách vẽ tranh, phối màu và thể hiện ý tưởng của mình qua nhiều hình thức nghệ thuật khác nhau.
+            </p>
+            <p style="font-size: 22px; line-height: 1.6; color: #333;">
+                Đây là nơi giúp học sinh phát triển trí tưởng tượng, khả năng sáng tạo và niềm đam mê nghệ thuật.
+            </p>
+        </div>
+
+    </section>
+    <div class="container">
+        <p class="intro-text">CLB Mĩ thuật giúp học sinh phát triển khả năng vẽ tranh và sáng tạo.</p>
+
+        <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?q=80&w=800" class="main-banner"
+            alt="Poster CLB Mĩ Thuật">
+
+        <div class="section-title">Hoạt động CLB</div>
+
+        <div class="gallery">
+            <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?q=80&w=300" alt="Hoạt động 1">
+            <img src="https://images.unsplash.com/photo-1525909002-1b05e0c869d8?q=80&w=300" alt="Hoạt động 2">
+        </div>
+
+        <div class="section-title">Danh sách thành viên</div>
+
+        <div class="table-wrapper">
+            <table>
+                <tr>
+                    <th>Tên</th>
+                    <th>Giới tính</th>
+                    <th>Vai trò</th>
+                    <th>Ngày sinh</th>
+                </tr>
+                <tr>
+                    <td>Trần Thanh Hà</td>
+                    <td>Nữ</td>
+                    <td>Vẽ màu nước</td>
+                    <td>30/05/2008</td>
+                </tr>
+                <tr>
+                    <td>Đỗ Thị Mỹ Phương</td>
+                    <td>Nữ</td>
+                    <td>Thiết kế poster</td>
+                    <td>25/12/2007</td>
+                </tr>
+                <tr>
+                    <td>Phạm Vũ Hương Hoài</td>
+                    <td>Nữ</td>
+                    <td>Vẽ chân dung</td>
+                    <td>31/01/2008</td>
+                </tr>
+                <tr>
+                    <td>Phạm Nguyễn Trúc Ly</td>
+                    <td>Nữ</td>
+                    <td>Trang trí</td>
+                    <td>02/06/2008</td>
+                </tr>
+                <tr>
+                    <td>Nguyễn Thị Trà My</td>
+                    <td>Nữ</td>
+                    <td>Vẽ chân dung</td>
+                    <td>23/01/2008</td>
+                </tr>
+            </table>
+
+            <img src="https://cdn-icons-png.flaticon.com/512/3214/3214746.png" class="chibi-painter-static"
+                alt="Họa sĩ chibi">
+        </div>
+
+    </div>
+
+    <script>
+        // ================= SCRIPT PHÁO HOA =================
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let particles = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.velocity = {
+                    x: (Math.random() - 0.5) * (Math.random() * 8 + 4),
+                    y: (Math.random() - 0.5) * (Math.random() * 8 + 4)
+                };
+                this.friction = 0.95;
+                this.gravity = 0.15;
+                this.life = Math.random() * 50 + 50;
+                this.opacity = 1;
+            }
+
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+
+            update() {
+                this.velocity.x *= this.friction;
+                this.velocity.y *= this.friction;
+                this.velocity.y += this.gravity;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.life--;
+                this.opacity -= 1 / this.life;
+            }
+        }
+
+        function createParticles(x, y) {
+            const count = 50;
+            const color = `hsl(${Math.random() * 360}, 100%, 65%)`;
+            for (let i = 0; i < count; i++) {
+                particles.push(new Particle(x, y, color));
+            }
+        }
+
+        function loop() {
+            requestAnimationFrame(loop);
+            ctx.clearRect(0, 0, width, height);
+
+            particles.forEach((particle, index) => {
+                if (particle.life > 0) {
+                    particle.update();
+                    particle.draw();
+                } else {
+                    particles.splice(index, 1);
+                }
+            });
+        }
+
+        setInterval(() => {
+            const x = Math.random() * width;
+            const y = Math.random() * height * 0.7;
+            createParticles(x, y);
+        }, 1500);
+
+        loop();
+
+        // ================= SCRIPT BÉ CHIBI CHẠY =================
+        const chibi = document.getElementById('chibi-runner');
+        let cx = 100;
+        let cy = 100;
+        let cvx = 3.5; // Tốc độ chạy ngang
+        let cvy = 2.5; // Tốc độ chạy dọc
+        let isChibiAnimating = false;
+
+        function animateChibi() {
+            cx += cvx;
+            cy += cvy;
+
+            const chibiWidth = chibi.offsetWidth || 80;
+            const chibiHeight = chibi.offsetHeight || 80;
+
+            // Kiểm tra đụng tường 2 bên trái phải
+            if (cx <= 0 || cx + chibiWidth >= window.innerWidth) {
+                cvx = -cvx;
+                // Lật mặt bé chibi lại khi quay đầu
+                chibi.style.transform = cvx > 0 ? 'scaleX(1)' : 'scaleX(-1)';
+            }
+
+            // Kiểm tra đụng trần / sàn
+            if (cy <= 0 || cy + chibiHeight >= window.innerHeight) {
+                cvy = -cvy;
+            }
+
+            chibi.style.left = cx + 'px';
+            chibi.style.top = cy + 'px';
+
+            requestAnimationFrame(animateChibi);
+        }
+
+        function startChibi() {
+            if (isChibiAnimating) return;
+            isChibiAnimating = true;
+            animateChibi();
+        }
+
+        chibi.onload = startChibi;
+        if (chibi.complete) startChibi();
+    </script>
+</body>
+
+</html>
